@@ -1951,6 +1951,7 @@ static int cmd_self_test(void) {
             EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
             int ol = 0, tl = 0;
             EVP_DecryptInit_ex(ctx, EVP_aes_128_cbc(), NULL, key, iv);
+            EVP_CIPHER_CTX_set_padding(ctx, 0);
             EVP_DecryptUpdate(ctx, out, &ol, ct, 16);
             EVP_DecryptFinal_ex(ctx, out + ol, &tl);
             EVP_CIPHER_CTX_free(ctx);
@@ -1990,6 +1991,7 @@ static int cmd_self_test(void) {
             EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
             int ol = 0, tl = 0;
             EVP_DecryptInit_ex(ctx, EVP_aes_256_cbc(), NULL, key, iv);
+            EVP_CIPHER_CTX_set_padding(ctx, 0);
             EVP_DecryptUpdate(ctx, out, &ol, ct, 16);
             EVP_DecryptFinal_ex(ctx, out + ol, &tl);
             EVP_CIPHER_CTX_free(ctx);
@@ -2230,6 +2232,20 @@ static void cmd_list_plans(void) {
     printf("  (default) <file> ...       auto: built-ins × plans → lock in or fall back\n");
 }
 
+
+static const char *const g_builtin[] = {
+    "Sercomm", "6", "Arris", "arris", "ARRIS", "password", "admin",
+    "router", "Router", "root", "1234", "12345", "123456", "12345678",
+    "admin123", "password123", "ArrisRouter", "sercomm",
+    "Motorola", "motorola", "MOTO", "moto",
+    "Comcast", "comcast", "XFinity", "xfinity",
+    "spectrum", "Spectrum", "cox", "Cox", "charter", "Charter",
+    "wireless", "Wireless", "WIRELESS", "WiFi", "wifi", "WIFI",
+    "home", "Home", "setup", "Setup", "support", "Support",
+    "service", "Service", "default", "Default", "guest", "Guest",
+    "changeme", NULL
+};
+
 /* ============================================================
  *  --info
  * ============================================================ */
@@ -2369,23 +2385,10 @@ static int load_resume_state(char *plan_id_buf, size_t bufsz, int *wl_idx) {
 }
 
 /* Forward declaration for g_builtin (defined immediately below). */
-static const char *const g_builtin[];
-
 /* ============================================================
  *  Phase 1: built-ins × plans
  * ============================================================ */
-static const char *const g_builtin[] = {
-    "Sercomm", "6", "Arris", "arris", "ARRIS", "password", "admin",
-    "router", "Router", "root", "1234", "12345", "123456", "12345678",
-    "admin123", "password123", "ArrisRouter", "sercomm",
-    "Motorola", "motorola", "MOTO", "moto",
-    "Comcast", "comcast", "XFinity", "xfinity",
-    "spectrum", "Spectrum", "cox", "Cox", "charter", "Charter",
-    "wireless", "Wireless", "WIRELESS", "WiFi", "wifi", "WIFI",
-    "home", "Home", "setup", "Setup", "support", "Support",
-    "service", "Service", "default", "Default", "guest", "Guest",
-    "changeme", NULL
-};
+
 
 static const crypto_plan_t *phase1_builtins(
     const unsigned char *ct, size_t ctlen,
