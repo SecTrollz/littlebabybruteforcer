@@ -1,9 +1,9 @@
-/* arris_brute.c — Omni-brute-forcer for OpenSSL "openssl enc -salt" derived
+/* littlebabybruteforcer.c — a recovery utility for files you arent sure why you dont have the password to but are authorized to have the password for. made for backups/files that use OpenSSL "openssl enc -salt" derived
  * router backups (Arris/Sercomm/Netgear/D-Link/TP-Link/Motorola and others).
  *
  * Compile:
  *   clang -O3 -march=native -pthread -Wno-deprecated-declarations \
- *         -o arris_brute arris_brute.c -lcrypto
+ *         -o baby_brute littlebabybruteforcer.c -lcrypto
  *
  * Omni v1 scope: every "Salted__" backup regardless of which -md / AES size
  * the vendor picked.  Supported plans:
@@ -19,11 +19,11 @@
  * worker dispatch, progress, CLI) is plan-agnostic.
  *
  * Modes:
- *   ./arris_brute <file>                        auto-strict (default)
- *   ./arris_brute --info <file>                 detection report
- *   ./arris_brute --list-plans                  plan registry
- *   ./arris_brute --plan-id <id> <file> [urls]  pin one plan
- *   ./arris_brute --plans all <file> [urls]     try every matching plan
+ *   ./baby_brute <file>                        auto-strict (default)
+ *   ./baby_brute --info <file>                 detection report
+ *   ./baby_brute --list-plans                  plan registry
+ *   ./baby_brute --plan-id <id> <file> [urls]  pin one plan
+ *   ./baby_brute --plans all <file> [urls]     try every matching plan
  */
 
 #define _GNU_SOURCE
