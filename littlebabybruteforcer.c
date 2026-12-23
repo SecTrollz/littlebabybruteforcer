@@ -5,7 +5,7 @@
  *   clang -O3 -march=native -pthread -Wno-deprecated-declarations \
  *         -o baby_brute littlebabybruteforcer.c -lcrypto
  *
- * Omni v1 scope: every "Salted__" backup regardless of which -md / AES size
+ * littlebabybruteforcer scope: every "Salted__" backup regardless of which -md / AES size
  * the vendor picked.  Supported plans:
  *
  *   openssl-aes256cbc-md5      default Arris / Sercomm / older Netgear
